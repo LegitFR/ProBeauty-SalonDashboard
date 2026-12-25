@@ -124,6 +124,11 @@ export function PublicNavbar({
       setGoogleTranslateLanguage?: (lang: string) => void;
     };
     translateWindow.setGoogleTranslateLanguage?.(nextLanguage);
+    // Initialize the widget with the saved cookie before it scans the landing page.
+    if (nextLanguage === "zh-CN") {
+      window.location.reload();
+      return;
+    }
     window.dispatchEvent(new CustomEvent("pb_lang_change"));
   };
 
