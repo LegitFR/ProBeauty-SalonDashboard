@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { SUPPORTED_LANGS } from "@/lib/languages";
 import { usePathname } from "next/navigation";
 
 type TranslateWindow = Window & {
@@ -22,7 +23,6 @@ type TranslateWindow = Window & {
 
 const STORAGE_KEY = "pb_lang";
 const DEFAULT_LANG = "en";
-const SUPPORTED_LANGS = ["en", "fr", "de", "es", "pt"];
 const GOOGLE_ELEMENT_ID = "google_translate_element";
 const SCRIPT_ID = "google-translate-script";
 const INIT_ATTR = "data-gt-initialized";
@@ -104,7 +104,7 @@ export function GoogleTranslateLoader() {
         container.setAttribute(INIT_ATTR, "true");
       }
 
-      applyLanguage(storedLang);
+      applyLanguage(getStoredLang());
     };
 
     translateWindow.setGoogleTranslateLanguage = (lang: string) => {

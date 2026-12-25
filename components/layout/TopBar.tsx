@@ -1,4 +1,6 @@
 "use client";
+
+import { languageOptions } from "@/lib/languages";
 import { Bell, Search, User, Menu, LogOut, Settings } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
@@ -119,14 +121,7 @@ export function TopBar({ onToggleSidebar }: TopBarProps) {
     router.push(path);
   };
 
-  const languageOptions = [
-    { value: "en", label: "English" },
-    { value: "fr", label: "French" },
-    { value: "de", label: "German" },
-    { value: "es", label: "Spanish" },
-    { value: "pt", label: "Portuguese" },
-  ];
-
+  const isChinese = selectedLanguage === "zh-CN";
   const handleLanguageSelect = (nextLanguage: string) => {
     setSelectedLanguage(nextLanguage);
     window.localStorage.setItem("pb_lang", nextLanguage);
@@ -175,9 +170,10 @@ export function TopBar({ onToggleSidebar }: TopBarProps) {
       <div className="flex items-center gap-4">
         <div className="block">
           <select
+            translate="no"
             value={selectedLanguage}
             onChange={(event) => handleLanguageSelect(event.target.value)}
-            aria-label="Translate page"
+            aria-label={selectedLanguage === "zh-CN" ? "选择语言" : "Translate page"}
             className="bg-background text-foreground border border-border rounded-md px-2 py-1 text-xs font-medium hover:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/60"
           >
             {languageOptions.map((option) => (
@@ -225,15 +221,16 @@ export function TopBar({ onToggleSidebar }: TopBarProps) {
             <DropdownMenuLabel className="font-normal">
               <div className="flex flex-col space-y-1">
                 <p className="text-sm font-medium leading-none">
-                  {user?.name || "User"}
+                  {user?.name || (isChinese ? "用户" : "User")}
                 </p>
                 <p className="text-xs leading-none text-muted-foreground">
                   {user?.email || ""}
                 </p>
                 {addressCount > 0 && (
                   <p className="text-xs leading-none text-muted-foreground mt-1">
-                    📍 {addressCount} saved address
-                    {addressCount !== 1 ? "es" : ""}
+                    📍 {isChinese
+                      ? `已保存 ${addressCount} 个地址`
+                      : `${addressCount} saved address${addressCount !== 1 ? "es" : ""}`}
                   </p>
                 )}
               </div>
@@ -243,12 +240,12 @@ export function TopBar({ onToggleSidebar }: TopBarProps) {
               onClick={() => navigateWithTranslate("/settings")}
             >
               <Settings className="mr-2 h-4 w-4" />
-              <span>Settings</span>
+              <span>{isChinese ? "设置" : "Settings"}</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleSignOut}>
               <LogOut className="mr-2 h-4 w-4" />
-              <span>Sign out</span>
+              <span>{isChinese ? "退出登录" : "Sign out"}</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

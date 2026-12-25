@@ -30,11 +30,12 @@ import { toast } from "sonner";
 const API_BASE_URL = "/api/auth";
 
 interface SignupPageProps {
+  isChinese: boolean;
   onBack: () => void;
   onSignupSuccess: (user: any, tokens: any) => void;
 }
 
-export function SignupPage({ onBack, onSignupSuccess }: SignupPageProps) {
+export function SignupPage({ isChinese, onBack, onSignupSuccess }: SignupPageProps) {
   const [step, setStep] = useState<"signup" | "verify">("signup");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -266,10 +267,10 @@ export function SignupPage({ onBack, onSignupSuccess }: SignupPageProps) {
           {step === "signup" ? (
             <>
               <h1 className="font-heading text-3xl font-bold mb-2 notranslate">
-                Criar uma conta
+                {isChinese ? "创建账户" : "Criar uma conta"}
               </h1>
               <p className="text-muted-foreground notranslate">
-                Junte-se a milhares de proprietários de salões de beleza que gerenciam seus negócios de forma mais inteligente
+                {isChinese ? "与数千名沙龙店主一起，更智能地管理业务。" : "Junte-se a milhares de proprietários de salões de beleza que gerenciam seus negócios de forma mais inteligente"}
               </p>
             </>
           ) : (
@@ -288,10 +289,10 @@ export function SignupPage({ onBack, onSignupSuccess }: SignupPageProps) {
           {step !== "signup" && (
             <CardHeader className="space-y-1 pb-4">
               <CardTitle className="text-2xl notranslate">
-                Enter Verification Code
+                {isChinese ? "输入验证码" : "Enter Verification Code"}
               </CardTitle>
               <CardDescription className="notranslate">
-                Please enter the OTP sent to your email
+                {isChinese ? "请输入发送至您邮箱的验证码" : "Please enter the OTP sent to your email"}
               </CardDescription>
             </CardHeader>
           )}
@@ -393,7 +394,7 @@ export function SignupPage({ onBack, onSignupSuccess }: SignupPageProps) {
                   <Sparkles className="w-5 h-5 text-primary mt-0.5" />
                   <div className="flex-1">
                     <p className="text-sm font-medium text-primary notranslate">
-                      Conta de proprietário de salão
+                      {isChinese ? "沙龙店主账户" : "Conta de proprietário de salão"}
                     </p>
                     <p className="text-xs text-muted-foreground mt-1">
                       You're signing up as a salon owner with full management
@@ -414,7 +415,7 @@ export function SignupPage({ onBack, onSignupSuccess }: SignupPageProps) {
                     </>
                   ) : (
                     <>
-                      <span className="notranslate">Criar uma conta</span>
+                      <span className="notranslate">{isChinese ? "创建账户" : "Criar uma conta"}</span>
                       <Sparkles className="w-4 h-4 ml-2" />
                     </>
                   )}

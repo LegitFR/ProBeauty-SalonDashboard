@@ -1,5 +1,7 @@
 "use client";
 
+import { languageOptions } from "@/lib/languages";
+
 import { useState, useEffect } from "react";
 import { Button } from "../ui/button";
 import {
@@ -115,14 +117,6 @@ export function PublicNavbar({
     navigateWithTranslate("/");
   };
 
-  const languageOptions = [
-    { value: "en", label: "EN" },
-    { value: "fr", label: "FR" },
-    { value: "de", label: "DE" },
-    { value: "es", label: "ES" },
-    { value: "pt", label: "PT" },
-  ];
-
   const handleLanguageSelect = (nextLanguage: string) => {
     setSelectedLanguage(nextLanguage);
     window.localStorage.setItem("pb_lang", nextLanguage);
@@ -204,14 +198,14 @@ export function PublicNavbar({
               <select
                 value={selectedLanguage}
                 onChange={(event) => handleLanguageSelect(event.target.value)}
-                aria-label="Translate page"
+                aria-label={selectedLanguage === "zh-CN" ? "选择语言" : "Translate page"}
                 className={`notranslate appearance-none bg-transparent border-0 pl-1.5 pr-6 py-2 text-xs font-semibold focus:outline-none focus:ring-0 cursor-pointer ${
                   isDarkMode ? "text-gray-200" : "text-gray-700"
                 }`}
               >
                 {languageOptions.map((option) => (
                   <option key={option.value} value={option.value} className="bg-[#ECE3DC] text-black dark:bg-gray-800 dark:text-white">
-                    {option.label}
+                    {option.shortLabel}
                   </option>
                 ))}
               </select>
@@ -273,12 +267,12 @@ export function PublicNavbar({
               <select
                 value={selectedLanguage}
                 onChange={(event) => handleLanguageSelect(event.target.value)}
-                aria-label="Translate page"
+                aria-label={selectedLanguage === "zh-CN" ? "选择语言" : "Translate page"}
                 className="notranslate w-full bg-transparent border-0 text-sm font-semibold focus:outline-none"
               >
                 {languageOptions.map((option) => (
                   <option key={option.value} value={option.value}>
-                    {option.label}
+                    {option.shortLabel}
                   </option>
                 ))}
               </select>

@@ -230,6 +230,10 @@ export function LandingPage({
                     Administre o seu salão com a confiança de um profissional.<br className="hidden sm:block" />
                     <span className="bg-gradient-to-r from-primary via-orange-500 to-pink-500 bg-clip-text text-transparent relative inline"> negócios modernos</span>
                   </>
+                ) : selectedLanguage === "zh-CN" ? (
+                  <>
+                    用现代化工具，<span className="bg-gradient-to-r from-primary via-orange-500 to-pink-500 bg-clip-text text-transparent relative inline">轻松管理您的沙龙</span>
+                  </>
                 ) : selectedLanguage === "fr" ? (
                   <>
                     Gérez votre salon avec la confiance d'une <span className="bg-gradient-to-r from-primary via-orange-500 to-pink-500 bg-clip-text text-transparent relative inline">entreprise moderne</span>
@@ -244,6 +248,8 @@ export function LandingPage({
               <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-2xl mb-8 leading-relaxed safe-text notranslate">
                 {selectedLanguage === "pt"
                   ? "Agendamento online, gestão de clientes, lembretes automatizados e insights inteligentes numa plataforma incrivelmente simples, criada para o crescimento."
+                  : selectedLanguage === "zh-CN"
+                  ? "在一个简单易用的平台上管理在线预约和客户资料，自动发送提醒，通过智能分析助力业务增长。"
                   : selectedLanguage === "fr"
                   ? "Réservation en ligne, gestion des clients, rappels automatisés et analyses pertinentes, tout sur une plateforme d'une simplicité remarquable conçue pour la croissance."
                   : "Online booking, client management, automated reminders, and smart insights in one beautifully simple platform built for growth."}

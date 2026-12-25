@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { LoginPage } from "./LoginPage";
 import { SignupPage } from "./SignupPage";
 import { CreateSalonPage } from "./CreateSalonPage";
@@ -7,8 +7,22 @@ import { ForgotPasswordPage } from "./ForgotPasswordPage";
 import { useRouter } from "next/navigation";
 import { Toaster } from "../../components/ui/sonner";
 
+function subscribeToLanguage(onChange: () => void) {
+  window.addEventListener("pb_lang_change", onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener("pb_lang_change", onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
 export default function AuthPage() {
   const router = useRouter();
+  const isChinese = useSyncExternalStore(
+    subscribeToLanguage,
+    () => localStorage.getItem("pb_lang") === "zh-CN",
+    () => false,
+  );
   const [view, setView] = useState<
     "login" | "signup" | "create-salon" | "forgot-password"
   >("login");
@@ -50,13 +64,15 @@ export default function AuthPage() {
   const handleLogin = async (user: any, tokens: any) => {
     try {
       sessionStorage.removeItem("pb_lang_restore");
-      localStorage.setItem("pb_lang", "en");
-      document.cookie = "googtrans=/en/en; path=/";
-      const translateWindow = window as Window & {
-        setGoogleTranslateLanguage?: (lang: string) => void;
-      };
-      translateWindow.setGoogleTranslateLanguage?.("en");
-      window.dispatchEvent(new CustomEvent("pb_lang_change", { detail: "en" }));
+      if (!isChinese) {
+        localStorage.setItem("pb_lang", "en");
+        document.cookie = "googtrans=/en/en; path=/";
+        const translateWindow = window as Window & {
+          setGoogleTranslateLanguage?: (lang: string) => void;
+        };
+        translateWindow.setGoogleTranslateLanguage?.("en");
+        window.dispatchEvent(new CustomEvent("pb_lang_change", { detail: "en" }));
+      }
     } catch (error) {
       console.error("Failed to adjust language preference:", error);
     }
@@ -133,6 +149,7 @@ export default function AuthPage() {
     <div>
       {view === "login" ? (
         <LoginPage
+          isChinese={isChinese}
           onBack={() => navigateWithTranslate("/")}
           onLogin={handleLogin}
           onSignup={() => setView("signup")}
@@ -140,6 +157,7 @@ export default function AuthPage() {
         />
       ) : view === "signup" ? (
         <SignupPage
+          isChinese={isChinese}
           onBack={() => setView("login")}
           onSignupSuccess={handleSignupSuccess}
         />

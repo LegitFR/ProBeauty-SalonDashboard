@@ -16,6 +16,7 @@ import { toast } from "sonner";
 const API_BASE_URL = "/api/auth";
 
 interface LoginPageProps {
+  isChinese: boolean;
   onBack: () => void;
   onLogin: (user: any, tokens: any) => void;
   onSignup: () => void;
@@ -23,6 +24,7 @@ interface LoginPageProps {
 }
 
 export function LoginPage({
+  isChinese,
   onBack,
   onLogin,
   onSignup,
@@ -170,7 +172,7 @@ export function LoginPage({
                   className="p-0 h-auto text-primary notranslate"
                   onClick={onForgotPassword}
                 >
-                  Esqueceu sua conta?
+                  {isChinese ? "忘记密码？" : "Esqueceu sua conta?"}
                 </Button>
               </div>
 
@@ -197,7 +199,7 @@ export function LoginPage({
                 className="p-0 h-auto text-primary notranslate"
                 onClick={onSignup}
               >
-                Registe-se gratuitamente
+                {isChinese ? "免费注册" : "Registe-se gratuitamente"}
               </Button>
             </p>
           </CardContent>
